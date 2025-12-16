@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educate Zone | Online Learning Management System</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Custom Academic Blue Palette */
+        :root {
+            --primary-blue: #1E3A8A;
+            /* Deep Academic Blue */
+            --secondary-blue: #3B82F6;
+            /* Bright Accent Blue */
+            --light-bg: #F9FAFB;
+        }
+
+        .text-primary {
+            color: var(--primary-blue);
+        }
+
+        .bg-primary {
+            background-color: var(--primary-blue);
+        }
+
+        .border-primary {
+            border-color: var(--primary-blue);
+        }
+
+        .hover-secondary:hover {
+            background-color: var(--secondary-blue);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light-bg);
+            line-height: 1.6;
+        }
+
+        /* Style for subtle shadow on cards */
+        .card-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+        }
+
+        /* Custom SVG for icons - simple and minimal (Feather Icons style) */
+        .icon {
+            display: inline-block;
+            width: 1.5rem;
+            height: 1.5rem;
+            stroke-width: 2;
+            stroke: currentColor;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header & Navigation -->
+    <header class="bg-white card-shadow sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <h1 class="text-3xl font-extrabold text-primary">Educate Zone<span class="text-secondary-blue">.</span></h1>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex space-x-8 text-lg font-medium">
+                <a href="#abstract" class="text-gray-600 hover:text-secondary-blue transition">Overview</a>
+                <a href="#features" class="text-gray-600 hover:text-secondary-blue transition">Requirements</a>
+                <a href="#modules" class="text-gray-600 hover:text-secondary-blue transition">Modules</a>
+                <a href="#tech" class="text-gray-600 hover:text-secondary-blue transition">Tech Stack</a>
+                <a href="#scope" class="text-gray-600 hover:text-secondary-blue transition">Scope</a>
+                <!-- Login Button -->
+                <a href="{{ url_for('login') }}"
+                    class="px-4 py-1.5 bg-primary text-white rounded-lg hover-secondary transition">
+                    Login
+                </a>
+
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden text-primary p-2 rounded-lg hover:bg-gray-100 transition">
+                <svg class="icon w-6 h-6" viewBox="0 0 24 24">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white px-4 pb-4 border-t border-gray-100">
+            <a href="#abstract" class="block py-2 text-gray-600 hover:text-secondary-blue transition">Overview</a>
+            <a href="#features" class="block py-2 text-gray-600 hover:text-secondary-blue transition">Requirements</a>
+            <a href="#modules" class="block py-2 text-gray-600 hover:text-secondary-blue transition">Modules</a>
+            <a href="#tech" class="block py-2 text-gray-600 hover:text-secondary-blue transition">Tech Stack</a>
+            <a href="#scope" class="block py-2 text-gray-600 hover:text-secondary-blue transition">Scope</a>
+            <a href="#"
+                class="block mt-2 px-4 py-2 bg-primary text-white text-center rounded-lg hover-secondary transition">Login
+                / Register</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section (Title Slide/Introduction) -->
+        <section class="py-20 md:py-32 bg-primary text-white rounded-b-3xl mb-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-4xl sm:text-6xl font-extrabold mb-4 leading-tight">
+                    Online Learning Management System
+                </h2>
+                <p class="text-xl sm:text-2xl font-light opacity-90 mb-8 max-w-3xl mx-auto">
+                    Democratizing Education: Flexible, Accessible, and Globally Connected.
+                </p>
+
+                <!-- Project Details (Simulates Title Slide content) -->
+                <div class="mt-12 space-y-2 text-lg text-white/80">
+                    <p><strong>Project Title:</strong> EDUCATE ZONE</p>
+                    <p><strong>Student Name:</strong> Areeba Aslam – 24arid434</p>
+                    <p><strong>Supervisor:</strong> Mr. Arslan Ali Mansab</p>
+                    <p>Department of Computer Science, ARID University SAHIWAL </p>
+                </div>
+
+                <a href="#features"
+                    class="mt-12 inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-lg text-primary bg-white hover:bg-gray-100 transition card-shadow">
+                    Explore Key Requirements
+                </a>
+            </div>
+        </section>
+
+        <!-- Abstract / Overview -->
+        <section id="abstract" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white p-8 md:p-12 rounded-2xl card-shadow border-t-4 border-secondary-blue">
+                <h3 class="text-3xl font-bold text-primary mb-4">Abstract: Flexibility & Global Reach</h3>
+                <p class="text-gray-700 text-lg mb-6">
+                    This Online Learning Management System (LMS) is designed to overcome the limitations of traditional
+                    education. It focuses on providing flexibility in scheduling, enhancing accessibility for remote
+                    learners, and expanding the platform's global reach. By centralizing resources and interaction,
+                    Educate Zone facilitates a modern, student-centric learning environment suitable for
+                    university-level academics.
+                </p>
+
+                <h3 class="text-3xl font-bold text-primary mb-4 mt-8">Problem Statement</h3>
+                <div class="grid md:grid-cols-2 gap-6 text-gray-700">
+                    <p class="p-4 bg-red-50 rounded-xl border border-red-200">
+                        <span class="font-semibold text-red-600">Challenge 1: Limited Access</span> - Traditional
+                        systems restrict learning to physical locations, excluding diverse student populations.
+                    </p>
+                    <p class="p-4 bg-red-50 rounded-xl border border-red-200">
+                        <span class="font-semibold text-red-600">Challenge 2: Rigid Schedules & High Cost</span> - Fixed
+                        timings and high overhead costs make education inaccessible and inflexible for working or
+                        non-traditional students.
+                    </p>
+                    <p class="p-4 bg-red-50 rounded-xl border border-red-200">
+                        <span class="font-semibold text-red-600">Challenge 3: Overcrowded Classrooms</span> - Impairing
+                        personalized attention and quality of interaction.
+                    </p>
+                    <p class="p-4 bg-green-50 rounded-xl border border-green-200">
+                        <span class="font-semibold text-primary">Goal: Democratizing Learning</span> - Educate Zone
+                        provides a digital solution to these problems, ensuring quality education is available anytime,
+                        anywhere.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Functional & Non-Functional Requirements -->
+        <section id="features" class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h3 class="text-4xl font-bold text-center text-primary mb-12">System Requirements</h3>
+
+                <div class="grid lg:grid-cols-2 gap-12">
+
+                    <!-- Functional Requirements (LEFT COLUMN) -->
+                    <div>
+                        <h4
+                            class="text-2xl font-semibold border-b-2 border-secondary-blue pb-2 mb-6 text-gray-800 flex items-center">
+                            <!-- Icon for Functional Requirements (List/Checklist) -->
+                            <svg class="icon mr-2 text-secondary-blue" viewBox="0 0 24 24">
+                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                            </svg>
+                            Functional Requirements
+                        </h4>
+                        <div class="space-y-6">
+                            <!-- User Registration & Auth -->
+                            <div class="p-4 rounded-xl border card-shadow">
+                                <p class="font-semibold text-lg text-primary">User Registration & Authentication</p>
+                                <p class="text-sm text-gray-600">Secure sign-up and login for Students, Teachers, and
+                                    Admin roles.</p>
+                            </div>
+                            <!-- Course Management -->
+                            <div class="p-4 rounded-xl border card-shadow">
+                                <p class="font-semibold text-lg text-primary">Course Management</p>
+                                <p class="text-sm text-gray-600">Creation, updating, and categorization of academic
+                                    courses (Teacher/Admin).</p>
+                            </div>
+                            <!-- Enrollment -->
+                            <div class="p-4 rounded-xl border card-shadow">
+                                <p class="font-semibold text-lg text-primary">Enrollment System</p>
+                                <p class="text-sm text-gray-600">Students can enroll/drop courses, while Admin manages
+                                    capacities.</p>
+                            </div>
+                            <!-- Admin Panel -->
+                            <div class="p-4 rounded-xl border card-shadow">
+                                <p class="font-semibold text-lg text-primary">Centralized Admin Panel</p>
+                                <p class="text-sm text-gray-600">Oversight for user accounts, system configuration, and
+                                    data management.</p>
+                            </div>
+                            <!-- Quizzes -->
+                            <div class="p-4 rounded-xl border card-shadow bg-blue-50">
+                                <p class="font-semibold text-lg text-primary">Quizzes & Testing</p>
+                                <p class="text-sm text-gray-600">Automated grading and diverse question types (MCQ,
+                                    short answer).</p>
+                            </div>
+                            <!-- Assignments -->
+                            <div class="p-4 rounded-xl border card-shadow bg-blue-50">
+                                <p class="font-semibold text-lg text-primary">Assignment Submission & Grading</p>
+                                <p class="text-sm text-gray-600">Plagiarism checks and flexible submission formats.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Non-Functional Requirements (RIGHT COLUMN - ADDED) -->
+                    <div>
+                        <h4
+                            class="text-2xl font-semibold border-b-2 border-secondary-blue pb-2 mb-6 text-gray-800 flex items-center">
+                            <!-- Icon for Non-Functional Requirements (Settings/Gear) -->
+                            <svg class="icon mr-2 text-secondary-blue" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="3"></circle>
+                                <path
+                                    d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0-.33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1.51-1V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V15z">
+                                </path>
+                            </svg>
+                            Non-Functional Requirements
+                        </h4>
+                        <div class="space-y-6">
+                            <!-- Security -->
+                            <div class="p-4 rounded-xl border card-shadow bg-red-50">
+                                <p class="font-semibold text-lg text-primary">Security (NFR-1)</p>
+                                <p class="text-sm text-gray-600">The system must ensure all user data is encrypted (at
+                                    rest and in transit) using SSL/TLS protocols and strong hashing algorithms for
+                                    passwords.</p>
+                            </div>
+                            <!-- Performance -->
+                            <div class="p-4 rounded-xl border card-shadow">
+                                <p class="font-semibold text-lg text-primary">Performance (NFR-2)</p>
+                                <p class="text-sm text-gray-600">Course pages must load within 3 seconds, even with
+                                    1,000 concurrent users.</p>
+                            </div>
+                            <!-- Reliability / Availability -->
+                            <div class="p-4 rounded-xl border card-shadow bg-red-50">
+                                <p class="font-semibold text-lg text-primary">Availability (NFR-3)</p>
+                                <p class="text-sm text-gray-600">The system must maintain 99.9% uptime, excluding
+                                    scheduled maintenance periods.</p>
+                            </div>
+                            <!-- Usability / UI/UX -->
+                            <div class="p-4 rounded-xl border card-shadow">
+                                <p class="font-semibold text-lg text-primary">Usability (NFR-4)</p>
+                                <p class="text-sm text-gray-600">The interface must be fully responsive and accessible
+                                    (WCAG 2.1 compliant) on mobile, tablet, and desktop devices.</p>
+                            </div>
+                            <!-- Scalability -->
+                            <div class="p-4 rounded-xl border card-shadow bg-red-50">
+                                <p class="font-semibold text-lg text-primary">Scalability (NFR-5)</p>
+                                <p class="text-sm text-gray-600">The architecture must support scaling up to 100,000
+                                    registered users without performance degradation.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modules and Working Process -->
+        <section id="modules" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h3 class="text-4xl font-bold text-center text-primary mb-12">Modules & Working Process Flow</h3>
+
+            <div
+                class="relative flex flex-col md:flex-row justify-between items-center bg-white p-8 md:p-12 rounded-2xl card-shadow">
+
+                <!-- Flow Items -->
+                <div class="flex flex-col items-center text-center p-4 w-full md:w-1/6">
+                    <div class="p-4 bg-secondary-blue text-white rounded-full mb-3 shadow-lg">
+                        <!-- Icon: User Plus -->
+                        <svg class="icon w-6 h-6" viewBox="0 0 24 24">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="8.5" cy="7" r="4"></circle>
+                            <line x1="17" y1="11" x2="17" y2="21"></line>
+                            <line x1="21" y1="15" x2="13" y2="15"></line>
+                        </svg>
+                    </div>
+                    <p class="font-semibold text-sm text-primary">1. Registration</p>
+                </div>
+
+                <span class="hidden md:block text-2xl text-gray-400 font-bold w-1/12 text-center">&#10230;</span>
+                <span class="md:hidden text-2xl text-gray-400 font-bold my-4">&#10227;</span>
+
+                <div class="flex flex-col items-center text-center p-4 w-full md:w-1/6">
+                    <div class="p-4 bg-secondary-blue text-white rounded-full mb-3 shadow-lg">
+                        <!-- Icon: Log In -->
+                        <svg class="icon w-6 h-6" viewBox="0 0 24 24">
+                            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                            <polyline points="10 17 15 12 10 7"></polyline>
+                            <line x1="15" y1="12" x2="3" y2="12"></line>
+                        </svg>
+                    </div>
+                    <p class="font-semibold text-sm text-primary">2. Login</p>
+                </div>
+
+                <span class="hidden md:block text-2xl text-gray-400 font-bold w-1/12 text-center">&#10230;</span>
+                <span class="md:hidden text-2xl text-gray-400 font-bold my-4">&#10227;</span>
+
+                <div class="flex flex-col items-center text-center p-4 w-full md:w-1/6">
+                    <div class="p-4 bg-secondary-blue text-white rounded-full mb-3 shadow-lg">
+                        <!-- Icon: User -->
+                        <svg class="icon w-6 h-6" viewBox="0 0 24 24">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    <p class="font-semibold text-sm text-primary">3. Manage Profile</p>
+                </div>
+
+                <span class="hidden md:block text-2xl text-gray-400 font-bold w-1/12 text-center">&#10230;</span>
+                <span class="md:hidden text-2xl text-gray-400 font-bold my-4">&#10227;</span>
+
+                <div class="flex flex-col items-center text-center p-4 w-full md:w-1/6">
+                    <div class="p-4 bg-secondary-blue text-white rounded-full mb-3 shadow-lg">
+                        <!-- Icon: Bell -->
+                        <svg class="icon w-6 h-6" viewBox="0 0 24 24">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg>
+                    </div>
+                    <p class="font-semibold text-sm text-primary">4. Notifications</p>
+                </div>
+
+                <span class="hidden md:block text-2xl text-gray-400 font-bold w-1/12 text-center">&#10230;</span>
+                <span class="md:hidden text-2xl text-gray-400 font-bold my-4">&#10227;</span>
+
+                <div class="flex flex-col items-center text-center p-4 w-full md:w-1/6">
+                    <div class="p-4 bg-secondary-blue text-white rounded-full mb-3 shadow-lg">
+                        <!-- Icon: File Text -->
+                        <svg class="icon w-6 h-6" viewBox="0 0 24 24">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="12" y1="18" x2="12" y2="12"></line>
+                            <line x1="9" y1="15" x2="15" y2="15"></line>
+                        </svg>
+                    </div>
+                    <p class="font-semibold text-sm text-primary">5. Core Panel Access</p>
+                </div>
+            </div>
+
+            <!-- Real Life Examples & Portals -->
+            <div id="scope" class="mt-12 grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-xl card-shadow border-l-4 border-primary">
+                    <h5 class="text-xl font-bold text-primary mb-3">Real-Life Examples</h5>
+                    <ul class="text-gray-700 list-disc list-inside space-y-1">
+                        <li>Moodle (LMS)</li>
+                        <li>Google Classroom</li>
+                        <li>Microsoft Teams</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl card-shadow border-l-4 border-primary col-span-2">
+                    <h5 class="text-xl font-bold text-primary mb-3">Scope: Portals Included</h5>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-4 py-2 rounded-full bg-green-200 text-green-800 font-medium">Admin Portal</span>
+                        <span class="px-4 py-2 rounded-full bg-yellow-200 text-yellow-800 font-medium">Teacher
+                            Portal</span>
+                        <span class="px-4 py-2 rounded-full bg-blue-200 text-blue-800 font-medium">Student Portal</span>
+                    </div>
+                    <p class="mt-4 text-gray-600">
+                        <span class="font-semibold text-red-600">Excluded:</span> Offline System, Physical Classrooms
+                        integration, Advanced AI Learning Modules.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technology Stack -->
+        <section id="tech" class="py-16 bg-primary text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h3 class="text-4xl font-bold text-center mb-12">Technology Stack</h3>
+
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-8">
+
+                    <!-- HTML5 -->
+                    <div
+                        class="flex flex-col items-center text-center p-6 bg-white text-primary rounded-xl hover:scale-[1.03] transition-transform card-shadow">
+                        <div class="text-4xl mb-2">
+                            <!-- Icon: Code -->
+                            <svg class="icon w-10 h-10" viewBox="0 0 24 24">
+                                <polyline points="16 18 22 12 16 6"></polyline>
+                                <polyline points="8 6 2 12 8 18"></polyline>
+                            </svg>
+                        </div>
+                        <p class="font-bold text-lg">HTML5</p>
+                        <p class="text-sm">Structure</p>
+                    </div>
+
+                    <!-- CSS (Tailwind) -->
+                    <div
+                        class="flex flex-col items-center text-center p-6 bg-white text-primary rounded-xl hover:scale-[1.03] transition-transform card-shadow">
+                        <div class="text-4xl mb-2">
+                            <!-- Icon: Compass -->
+                            <svg class="icon w-10 h-10" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+                            </svg>
+                        </div>
+                        <p class="font-bold text-lg">CSS (Tailwind)</p>
+                        <p class="text-sm">Styling</p>
+                    </div>
+
+                    <!-- JavaScript -->
+                    <div
+                        class="flex flex-col items-center text-center p-6 bg-white text-primary rounded-xl hover:scale-[1.03] transition-transform card-shadow">
+                        <div class="text-4xl mb-2">
+                            <!-- Icon: Zap -->
+                            <svg class="icon w-10 h-10" viewBox="0 0 24 24">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                            </svg>
+                        </div>
+                        <p class="font-bold text-lg">JavaScript</p>
+                        <p class="text-sm">Logic & Interactivity</p>
+                    </div>
+
+                    <!-- MongoDB (Conceptual Database) -->
+                    <div
+                        class="flex flex-col items-center text-center p-6 bg-white text-primary rounded-xl hover:scale-[1.03] transition-transform card-shadow">
+                        <div class="text-4xl mb-2">
+                            <!-- Icon: Database -->
+                            <svg class="icon w-10 h-10" viewBox="0 0 24 24">
+                                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                                <path d="M21 19c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                            </svg>
+                        </div>
+                        <p class="font-bold text-lg">MongoDB</p>
+                        <p class="text-sm">Database</p>
+                    </div>
+
+                    <!-- Visual Studio Code -->
+                    <div
+                        class="flex flex-col items-center text-center p-6 bg-white text-primary rounded-xl hover:scale-[1.03] transition-transform card-shadow">
+                        <div class="text-4xl mb-2">
+                            <!-- Icon: Monitor -->
+                            <svg class="icon w-10 h-10" viewBox="0 0 24 24">
+                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                <line x1="8" y1="21" x2="16" y2="21"></line>
+                                <line x1="12" y1="17" x2="12" y2="21"></line>
+                            </svg>
+                        </div>
+                        <p class="font-bold text-lg">Visual Studio Code</p>
+                        <p class="text-sm">Development</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Conclusion -->
+        <section id="conclusion" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white p-8 md:p-12 rounded-2xl card-shadow border-t-4 border-primary text-center">
+                <h3 class="text-3xl font-bold text-primary mb-4">Conclusion: The Future of Learning</h3>
+                <p class="text-gray-700 text-lg max-w-4xl mx-auto mb-8">
+                    The Educate Zone LMS is built on principles of efficiency and accessibility. It successfully
+                    addresses the shortcomings of traditional methods by offering a modern, secure, and highly flexible
+                    platform. Its adoption is vital for institutions looking to thrive in the modern educational
+                    landscape, ensuring all students, regardless of location, have access to high-quality academic
+                    content.
+                </p>
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-6 justify-center">
+                    <a href="#"
+                        class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-lg text-white bg-primary hover-secondary transition card-shadow">
+                        View Live Demo (Simulated)
+                    </a>
+                    <a href="#"
+                        class="inline-flex items-center justify-center px-6 py-3 border border-primary text-base font-medium rounded-lg text-primary bg-white hover:bg-blue-50 transition card-shadow">
+                        Get Project Report
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-primary text-white py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm opacity-80">
+            <p>Educate Zone LMS Prototype | University Project by Areeba Aslam</p>
+            <p class="mt-1">&copy; 2025. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript for mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function () {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Simple scroll spy for navigation highlighting
+        const observerOptions = {
+            root: null,
+            // Header height compensation (approx 80px)
+            rootMargin: '-80px 0px 0px 0px',
+            threshold: 0.1
+        };
+
+        const sections = document.querySelectorAll('main section');
+        const navLinks = document.querySelectorAll('nav a');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                const id = entry.target.getAttribute('id');
+                // Target the links in both desktop and mobile navs
+                const links = document.querySelectorAll(a[href = "#${id}"]);
+
+                if (links.length > 0) {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(l => {
+                            l.classList.remove('text-secondary-blue', 'text-gray-600');
+                            // Exclude the Login button from general highlighting logic
+                            if (!l.href.includes('#contact')) {
+                                l.classList.add('text-gray-600');
+                            }
+                        });
+
+                        links.forEach(link => {
+                            if (!link.classList.contains('bg-primary')) { // Don't style the Login/CTA button
+                                link.classList.add('text-secondary-blue');
+                                link.classList.remove('text-gray-600');
+                            }
+                        });
+
+                    }
+                    // No need for 'else' state due to the negative rootMargin handling the transition better
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+
+</body>
+
+</html>
